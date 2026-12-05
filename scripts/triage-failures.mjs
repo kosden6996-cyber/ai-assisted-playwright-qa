@@ -68,7 +68,7 @@ function byRules(f) {
     return { category: 'product-bug or test-bug', confidence: 'low', evidence: (exp[0] + ' / ' + rec[0]).replace(/\s+/g, ' ').slice(0, 200), next_step: 'The app returned a different result: check it against the test case; if the case is right, it is a product bug.' };
   }
   if (/waiting for|toBeVisible|not visible|element is not/.test(f.error)) {
-    return { category: 'product-bug or test-bug', confidence: 'low', evidence: (f.error.match(/waiting for[^\n]*/) || [f.error.split('\n')[0]])[0].slice(0, 200), next_step: 'An element the test needs did not appear: check the app state in the trace before changing the locator.' };
+    return { category: 'product-bug or test-bug', confidence: 'low', evidence: (f.error.match(/waiting for[^\n]*/) || [f.error.split('\n')[0]])[0].slice(0, 200), next_step: 'An action did not complete: the element is missing or did not reach the expected state. Check the app state in the trace before touching the locator.' };
   }
   return { category: 'needs review', confidence: 'low', evidence: f.error.split('\n')[0], next_step: 'Open the trace and compare the expected and received values.' };
 }
