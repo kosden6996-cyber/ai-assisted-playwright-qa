@@ -28,14 +28,14 @@ function collect(report) {
         const failed = statuses.some((s) => s === 'failed' || s === 'timedOut');
         if (!failed) continue;
         const last = results.findLast((r) => r.status === 'failed' || r.status === 'timedOut') || {};
-        const err = (last.errors && last.errors[0]) || last.error || {};
+        const errs = (last.errors && last.errors.length ? last.errors : [last.error || {}]);
         out.push({
           id: (spec.title.match(/@(TC-\d{3})/) || [])[1] || spec.title,
           test: spec.title,
           project: t.projectName,
           location: `${spec.file}:${spec.line}`,
           passedOnRetry: statuses.at(-1) === 'passed',
-          error: strip(err.message || err.value || '').slice(0, 1500),
+          error: strip(errs.map((x) => x.message || x.value || '').join('\n---\n')).slice(0, 2000),
           source: snippet(spec.file, spec.line),
         });
       }
@@ -61,6 +61,14 @@ function byRules(f) {
   if (f.passedOnRetry) return { category: 'flaky', confidence: 'medium', evidence: 'failed first, passed on retry', next_step: 'Check for timing assumptions; quarantine if it repeats.' };
   if (/ECONNREFUSED|ENOTFOUND|net::ERR_|getaddrinfo|socket hang up|status:? 5\d\d|HTTP 5\d\d/i.test(f.error)) {
     return { category: 'environment', confidence: 'medium', evidence: f.error.split('\n')[0], next_step: 'Check that the app or API is reachable, then rerun.' };
+  }
+  const exp = f.error.match(/Expected[^\n]*\n?[^\n]*/);
+  const rec = f.error.match(/Received[^\n]*/);
+  if (exp && rec) {
+    return { category: 'product-bug or test-bug', confidence: 'low', evidence: (exp[0] + ' / ' + rec[0]).replace(/\s+/g, ' ').slice(0, 200), next_step: 'The app returned a different result: check it against the test case; if the case is right, it is a product bug.' };
+  }
+  if (/waiting for|toBeVisible|not visible|element is not/.test(f.error)) {
+    return { category: 'product-bug or test-bug', confidence: 'low', evidence: (f.error.match(/waiting for[^\n]*/) || [f.error.split('\n')[0]])[0].slice(0, 200), next_step: 'An element the test needs did not appear: check the app state in the trace before changing the locator.' };
   }
   return { category: 'needs review', confidence: 'low', evidence: f.error.split('\n')[0], next_step: 'Open the trace and compare the expected and received values.' };
 }

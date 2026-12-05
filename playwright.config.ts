@@ -14,6 +14,7 @@ export default defineConfig({
     ? [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'results/junit.xml' }], ['json', { outputFile: 'results/report.json' }]]
     : [['list'], ['html', { open: 'on-failure' }]],
   use: {
+    actionTimeout: 5_000,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
