@@ -9,11 +9,13 @@
     "test:api": "playwright test --project=api",
     "check:tests": "node scripts/check-tests.mjs",
     "mutation": "node scripts/mutation-check.mjs",
+    "triage": "node scripts/triage-failures.mjs results/report.json",
     "serve": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
     "@playwright/test": "1.49.1",
     "@types/node": "22.10.2",
     "typescript": "5.7.2"

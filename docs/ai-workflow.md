@@ -43,7 +43,17 @@ a listed test case that still passes, fails the build. This turns the review
 question "would this test fail if the feature broke?" into evidence, which
 matters most for generated tests that look plausible but assert too little.
 
-## 5. Human review
+## 5. Failure triage
+
+When tests fail, `scripts/triage-failures.mjs` reads the Playwright JSON report
+and the test source and classifies each failure: product bug, test bug, flaky
+test or environment, with the decisive line quoted as evidence and a next step.
+With `ANTHROPIC_API_KEY` in the repository secrets the decision is made by
+Claude; without it, simple rules are used. The result is advisory and appears in
+the CI job summary. The mutation job runs it on a deliberately broken build, so
+the output can be checked against a known cause.
+
+## 6. Human review
 
 The reviewer checks what a machine cannot: does the test prove the expected
 result from the spec, or does it only pass? Would it fail if the feature broke?

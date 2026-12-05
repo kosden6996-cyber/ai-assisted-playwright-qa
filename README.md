@@ -19,6 +19,7 @@ reviewer decide what is merged.
 | Rules and prompt for GitHub Copilot | `.github/copilot-instructions.md`, `.github/prompts/` |
 | Review checklist for AI-generated changes | `.github/pull_request_template.md` |
 | Mutation check: 8 deliberate bugs, each must be caught by the right tests | `scripts/mutation-check.mjs`, `docs/mutations.json` |
+| Failure triage agent: classifies each failure (product bug, test bug, flaky, environment) with evidence, using Claude when an API key is set | `scripts/triage-failures.mjs` |
 | App under test with switchable bugs, served locally | `app/`, `scripts/serve.mjs` |
 | CI: gate, type check, tests, mutation check, HTML report on GitHub Pages, daily run | `.github/workflows/tests.yml` |
 
