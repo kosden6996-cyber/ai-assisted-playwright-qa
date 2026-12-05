@@ -1,0 +1,19 @@
+{
+  "name": "ai-assisted-playwright-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E2E and API test automation with Playwright and TypeScript, built with an AI-assisted workflow (GitHub Copilot) and a quality gate for AI-generated tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test --project=e2e-desktop --project=e2e-mobile",
+    "test:api": "playwright test --project=api",
+    "check:tests": "node scripts/check-tests.mjs",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}

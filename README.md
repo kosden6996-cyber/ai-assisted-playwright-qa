@@ -1,0 +1,51 @@
+# AI-assisted Playwright QA
+
+[![tests](https://github.com/kosden6996-cyber/ai-assisted-playwright-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/kosden6996-cyber/ai-assisted-playwright-qa/actions/workflows/tests.yml)
+
+E2E and API test automation with **Playwright and TypeScript**, built with an
+AI-assisted workflow: GitHub Copilot writes drafts, automated gates and a human
+reviewer decide what is merged.
+
+**Latest test report:** https://kosden6996-cyber.github.io/ai-assisted-playwright-qa/
+
+## What is inside
+
+| Part | Where |
+|---|---|
+| E2E tests of a Todo app on desktop Chrome and a mobile profile | `tests/e2e/`, page object in `pages/` |
+| API tests with a response contract check | `tests/api/` |
+| Approved test cases, every test traceable to one | `docs/test-cases.md` |
+| Quality gate for AI-generated test code | `scripts/check-tests.mjs` |
+| Rules and prompt for GitHub Copilot | `.github/copilot-instructions.md`, `.github/prompts/` |
+| Review checklist for AI-generated changes | `.github/pull_request_template.md` |
+| CI: gate, type check, tests, HTML report on GitHub Pages, daily run | `.github/workflows/tests.yml` |
+
+## How a test gets here
+
+1. A spec is written in `ai/specs/` (steps, expected result, "must fail if").
+2. Copilot generates a draft using the repository rules and the prompt file.
+3. CI runs the quality gate and the type check before any test runs. The gate
+   blocks typical AI mistakes: committed `.only`, fixed sleeps, raw CSS
+   locators in specs, tests without an approved test case id, approved cases
+   without a test.
+4. The suite runs on desktop and mobile; failures keep a trace, a screenshot
+   and a video.
+5. A person reviews the pull request with the checklist: does the test prove
+   the expected result, and would it fail if the feature broke?
+
+Details: [docs/ai-workflow.md](docs/ai-workflow.md).
+
+## Run locally
+
+```bash
+npm install
+npx playwright install chromium
+npm run check:tests
+npm test
+npm run report
+```
+
+## Targets
+
+- E2E: the public Playwright demo app, https://demo.playwright.dev/todomvc
+- API: the public fake REST API, https://jsonplaceholder.typicode.com
