@@ -77,7 +77,8 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/triage-failures.mjs results/mutation-complete-noop.json --title "Triage demo: app with the complete-noop bug"
+        run: |
+          node scripts/triage-failures.mjs results/mutation-complete-noop.json --title "Triage demo, app with the complete-noop bug"
       - name: Keep the mutation results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
