@@ -4,7 +4,10 @@ Every automated test references one of these ids in its title (`@TC-001`).
 The quality gate (`scripts/check-tests.mjs`) fails the build if a test has no id,
 uses an id that is not listed here, or if a listed case has no automated test.
 
-## E2E: Todo list (https://demo.playwright.dev/todomvc)
+The mutation check (`scripts/mutation-check.mjs`) proves the E2E cases catch real
+bugs: `docs/mutations.json` lists deliberate bugs and the cases that must fail.
+
+## E2E: Todo app (`app/`, served locally by `scripts/serve.mjs`)
 
 | ID | Case | Expected result |
 |---|---|---|

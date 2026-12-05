@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo app under test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="todoapp">
+    <header>
+      <h1>todos</h1>
+      <input class="new-todo" placeholder="What needs to be done?" aria-label="New todo" autofocus>
+    </header>
+    <ul class="todo-list" aria-label="Todo list"></ul>
+    <footer class="footer" hidden>
+      <span class="todo-count" data-testid="todo-count"></span>
+      <nav class="filters" aria-label="Filters">
+        <a href="#/">All</a>
+        <a href="#/active">Active</a>
+        <a href="#/completed">Completed</a>
+      </nav>
+      <button type="button" class="clear-completed" hidden>Clear completed</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

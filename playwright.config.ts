@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = !!process.env.CI;
+const APP_URL = 'http://127.0.0.1:4173/';
 
 export default defineConfig({
   testDir: './tests',
@@ -17,16 +18,23 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
+  // The app under test lives in app/ and is served locally for every run.
+  webServer: {
+    command: 'node scripts/serve.mjs',
+    url: APP_URL,
+    reuseExistingServer: !isCI,
+    timeout: 20_000,
+  },
   projects: [
     {
       name: 'e2e-desktop',
       testDir: './tests/e2e',
-      use: { ...devices['Desktop Chrome'], baseURL: 'https://demo.playwright.dev/todomvc/' },
+      use: { ...devices['Desktop Chrome'], baseURL: APP_URL },
     },
     {
       name: 'e2e-mobile',
       testDir: './tests/e2e',
-      use: { ...devices['Pixel 5'], baseURL: 'https://demo.playwright.dev/todomvc/' },
+      use: { ...devices['Pixel 5'], baseURL: APP_URL },
     },
     {
       name: 'api',

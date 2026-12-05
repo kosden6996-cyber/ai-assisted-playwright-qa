@@ -8,6 +8,7 @@ spec (ai/specs/*.md)
    -> draft test + page object changes
    -> quality gate (scripts/check-tests.mjs) and type check
    -> test run on desktop and mobile in CI
+   -> mutation check: do the tests fail when the feature is broken?
    -> human review with the checklist (.github/pull_request_template.md)
    -> merge
 ```
@@ -34,7 +35,15 @@ finished test.
 - The suite runs on desktop Chrome and a mobile profile; failures keep a trace,
   a screenshot and a video.
 
-## 4. Human review
+## 4. Mutation check
+
+`npm run mutation` switches on each deliberate bug from `docs/mutations.json`
+and runs the E2E suite against the broken app. A bug that no test notices, or
+a listed test case that still passes, fails the build. This turns the review
+question "would this test fail if the feature broke?" into evidence, which
+matters most for generated tests that look plausible but assert too little.
+
+## 5. Human review
 
 The reviewer checks what a machine cannot: does the test prove the expected
 result from the spec, or does it only pass? Would it fail if the feature broke?

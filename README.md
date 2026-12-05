@@ -18,7 +18,9 @@ reviewer decide what is merged.
 | Quality gate for AI-generated test code | `scripts/check-tests.mjs` |
 | Rules and prompt for GitHub Copilot | `.github/copilot-instructions.md`, `.github/prompts/` |
 | Review checklist for AI-generated changes | `.github/pull_request_template.md` |
-| CI: gate, type check, tests, HTML report on GitHub Pages, daily run | `.github/workflows/tests.yml` |
+| Mutation check: 8 deliberate bugs, each must be caught by the right tests | `scripts/mutation-check.mjs`, `docs/mutations.json` |
+| App under test with switchable bugs, served locally | `app/`, `scripts/serve.mjs` |
+| CI: gate, type check, tests, mutation check, HTML report on GitHub Pages, daily run | `.github/workflows/tests.yml` |
 
 ## How a test gets here
 
@@ -30,7 +32,10 @@ reviewer decide what is merged.
    without a test.
 4. The suite runs on desktop and mobile; failures keep a trace, a screenshot
    and a video.
-5. A person reviews the pull request with the checklist: does the test prove
+5. The mutation check switches on deliberate bugs in the app one by one and
+   requires the right tests to fail. A green suite alone does not prove that a
+   test would notice a broken feature; this does.
+6. A person reviews the pull request with the checklist: does the test prove
    the expected result, and would it fail if the feature broke?
 
 Details: [docs/ai-workflow.md](docs/ai-workflow.md).
@@ -42,10 +47,11 @@ npm install
 npx playwright install chromium
 npm run check:tests
 npm test
+npm run mutation
 npm run report
 ```
 
 ## Targets
 
-- E2E: the public Playwright demo app, https://demo.playwright.dev/todomvc
+- E2E: a small Todo app in `app/` with switchable bugs (`?fault=<name>`), served locally
 - API: the public fake REST API, https://jsonplaceholder.typicode.com

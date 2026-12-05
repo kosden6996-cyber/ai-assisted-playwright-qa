@@ -20,8 +20,10 @@ export class TodoPage {
     this.clearCompleted = page.getByRole('button', { name: 'Clear completed' });
   }
 
+  /** FAULT is set only by the mutation check, which runs the suite against a deliberately broken app. */
   async open(): Promise<void> {
-    await this.page.goto('./#/');
+    const fault = process.env.FAULT;
+    await this.page.goto(fault ? `./?fault=${encodeURIComponent(fault)}#/` : './#/');
     await expect(this.newTodo).toBeVisible();
   }
 

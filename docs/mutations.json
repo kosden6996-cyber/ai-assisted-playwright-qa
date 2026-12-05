@@ -1,0 +1,13 @@
+{
+  "description": "Deliberate bugs in app/app.js (switched on by ?fault=<name>) and the approved test cases that must fail when the bug is present. The mutation check runs the E2E suite once per bug.",
+  "mutations": {
+    "counter-off-by-one": { "bug": "Counter shows one item more than is left", "must_fail": ["TC-001", "TC-002", "TC-003"] },
+    "input-not-cleared": { "bug": "Input keeps its text after adding an item", "must_fail": ["TC-001"] },
+    "wrong-order": { "bug": "New items are added to the top of the list", "must_fail": ["TC-002"] },
+    "filter-ignored": { "bug": "Filters show all items", "must_fail": ["TC-003"] },
+    "complete-noop": { "bug": "Ticking an item does not complete it", "must_fail": ["TC-003", "TC-004", "TC-005"] },
+    "clear-all": { "bug": "Clear completed removes every item", "must_fail": ["TC-004"] },
+    "no-persist": { "bug": "Items are not saved and disappear after reload", "must_fail": ["TC-005"] },
+    "blank-items": { "bug": "Empty or blank input creates an item", "must_fail": ["TC-006"] }
+  }
+}
